@@ -16,6 +16,9 @@ imagify:
     \usepackage{amssymb}
     \usepackage{quiver}
     \usepackage{postertheme}
+    \usepackage{ebproof}
+    \usepackage{syntax}
+    \usepackage{backnaur}
     \newcommand{\sq}{\text{Sq}}
     \newcommand{\homt}{\text{hom}_{\tau}}
     \newcommand{\homl}{\text{hom}_{\lambda}}

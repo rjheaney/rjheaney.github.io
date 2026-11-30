@@ -1,0 +1,160 @@
+---
+title: 201 Study Notes
+subtitle: A selection of notes from MSP 201 
+date: 11-30-2026
+bibliography: references.bib
+---
+
+::: {.hidden}
+
+:::
+
+## MSP 201 - Monads and effects (11-23-2026)
+
+### The first basic grammar
+
+Types with one type former (an arrow type) and the basis type
+
+$A, B ::=$
+
+- $\mathbb{B} \  |$  
+
+- $A \rightarrow B$
+
+Terms with variable names, a lambda expression and application
+
+$M, N ::=$
+
+- $x \ |$
+
+- $\lambda x.M \ |$
+
+- $MN$
+
+Contexts, either the empty context or adding a specifically typed term to the context
+
+$\Delta, \Gamma ::=$
+
+- $\epsilon \ |$
+
+- $\Gamma, x : A$
+
+Following this grammar there are three types of 'Judgement' you are capable to write
+
+- $\Gamma \ni x : A$ (membership), 'the context $\Gamma$ contains the declaration that $A$ may be typed by $x$';
+
+- $\Gamma \vdash M : A$ (typing), 'in the context $\Gamma$ we may type $A$ with $M$';
+
+- $\Gamma \vdash \Theta : \Delta$ (substitution) (HOW TO PRONOUNCE)
+
+### Introducing the rules.
+
+Beginning with the membership rules:
+
+::: {.imagify}
+\begin{prooftree}
+  \infer0{ \epsilon, x : A \ni  x : A }
+\end{prooftree} 
+\qquad 
+\begin{prooftree}
+  \hypo{\Gamma \ni x : A}
+  \infer1{\Gamma, y : B \ni x : A}
+\end{prooftree}
+:::
+
+Next the typing rules:
+
+::: {.imagify}
+\begin{prooftree}
+  \hypo{\Gamma \ni x : A}
+  \infer1{\Gamma \vdash x : A}
+\end{prooftree}
+\qquad
+\begin{prooftree}
+  \hypo{\Gamma, x : A \vdash M : B}
+  \infer1{\Gamma \vdash \lambda x. M: A \rightarrow B}
+\end{prooftree}
+\qquad
+\begin{prooftree} 
+  \hypo{\Gamma \vdash M : A \rightarrow B \qquad  \Gamma \vdash N : B}
+  \infer1{\Gamma \vdash MN : B}
+\end{prooftree}
+:::
+
+Now for the substitution rules:
+
+::: {.imagify}
+\begin{prooftree}
+\infer0{\Gamma \vdash \langle\rangle : \cdot}
+\end{prooftree}
+\qquad
+\begin{prooftree}
+\hypo{\Gamma \vdash \Theta : \Delta \qquad \Gamma \vdash M : A}
+\infer1{\Gamma \vdash \langle \Theta, M/x \rangle : \Delta, x : A}
+\end{prooftree}
+:::
+
+Under theses rules we have a special symbol $\equiv$ which allows for rewriting the syntax we have introduced
+
+::: {.imagify}
+\begin{prooftree}
+\hypo{\Gamma \vdash M : A}
+\infer1{\Gamma \vdash M \equiv M : A}
+\end{prooftree}
+\qquad
+\begin{prooftree}
+\hypo{\Gamma \vdash M \equiv N : A}
+\infer1{\Gamma \vdash N \equiv M : A}
+\end{prooftree}
+\qquad
+\begin{prooftree}
+\hypo{\Gamma, x: A \vdash M \equiv N : B}
+\infer1{\Gamma \vdash \lambda x. M \equiv \lambda x.N: A \rightarrow B}
+\end{prooftree}
+:::
+
+so far this says that $\equiv$ is reflexive, symmetric and congruence with respect to $\lambda$-abstraction.
+
+::: {.imagify}
+\begin{prooftree}
+\hypo{\Gamma \vdash M : A \rightarrow B \qquad \Gamma \vdash N_1 \equiv N_2 : A}
+\infer1{\Gamma \vdash MN_1 \equiv MN_2 : B}
+\end{prooftree}
+\qquad
+\begin{prooftree}
+\hypo{\Gamma \vdash M_1 \equiv M2 : A \rightarrow B \qquad \Gamma \vdash N : A}
+\infer1{\Gamma \vdash M_1N \equiv M_2N : B}
+\end{prooftree}
+:::
+
+We also have that $\equiv$ for two-sided application which is what the above rules express. The following are special rules, as they
+have names, first is $\beta$ which is followed by $\eta$.
+ 
+::: {.imagify}
+\begin{prooftree}
+\hypo{\Gamma, x: A \vdash M : B \qquad \Gamma \vdash N : A}
+\infer1{\Gamma \vdash (\lambda x. M)N \equiv M[N/x] : B}
+\end{prooftree}
+:::
+
+::: {.imagify}
+\begin{prooftree}
+\hypo{\Gamma \vdash M : A \rightarrow B} 
+\infer1{\Gamma \vdash \lambda x. Mx : A \rightarrow B}
+\end{prooftree}
+:::
+
+
+
+
+<!---
+-->
+
+
+
+
+
+
+
+
+
