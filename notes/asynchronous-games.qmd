@@ -10,6 +10,7 @@ bibliography: references.bib
 \newcommand{\sq}{\text{Sq}}
 \newcommand{\pbc}{\mathcal{C_1}\times_{\mathcal{C_0}}\mathcal{C_1}}
 \newcommand{\sw}{\text{swap}}
+\newcommand{\asynch}{\text{Asynch}[\mathbb{C}]}
 :::
 
 
@@ -136,9 +137,6 @@ enough to show $(1.)$ implies $(3.)$.
 :::
 
 
-
-
-
 ::: {#def-internal-graph-homomorphism}
 ## Internal graph homomorphism
 An internal graph homomorphism is written internally to a category $\mathbb{C}$ like below: 
@@ -208,7 +206,7 @@ An internal asynchronous graph homomorphism is written internally to category $\
 Similar to the internal graph homomorphism we have a pair of morphisms in $\mathbb{C}$, $f_0, f_1$ which extend to
 $f_2 \triangleq f_1 \times_{f_0} f_1 : \mathcal{C}_2 \rightarrow \mathcal{C}_2'$. The morphisms $f_0$ and $f_1$ must satisfy the same 
 commutative diagrams as for internal graph homomorphims. Furthermore, there is another morphism $f_{\text{sq}} : \sq \rightarrow \sq'$ 
-which has a requirement on it to force the commutativity of, both of, the following (outter and innner) diagram(s):
+which has a requirement on it to force the commutativity of, both of, the following (outer and innner) diagram(s):
 
 
 ::: {.imagify}
@@ -225,13 +223,133 @@ which has a requirement on it to force the commutativity of, both of, the follow
 
 :::
 
+:::
 
+Two obvious consequences follow, firstly internal graphs and internal graph homomorphisms for any category $\mathbb{C}$ form a category themselves, denote this category by
+$\text{Grph}[\mathbb{C}]$. Secondly, internal (pre)-asynchronous graphs and internal asynchronous graph homorphisms for a category $\mathbb{C}$ 
+(with finite limits) form a category and denote this category by $(p)\text{Asynch}[\mathbb{C}]$. We will be most interested in this category
+$\asynch$ and its subcategories, one subcategory will need a series of definitions of objects definined via pullback. Start with an internal 
+asynchronous graph, to $\mathbb{C}$, and start by defining a 'virtual' version of hexagons. (In the following, and from now on, we ask that $\mathbb{C}$ has all finite limits)
 
+::: {.imagify}
+[]:%
+\begin{tikzcd}
+	{\text{Hx}_1} & \textcolor{rgb,255:red,214;green,153;blue,92}{{\text{Sq}\times_{\mathcal{C}_1}\text{Sq}}} \\
+	\textcolor{rgb,255:red,214;green,92;blue,92}{{\text{Sq}\times_{\mathcal{C}_1}\text{Sq}}} & \text{Sq}\times_{\mathcal{C}_0}\mathcal{C}_1
+	\arrow[from=1-1, to=1-2]
+	\arrow[from=1-1, to=2-1]
+	\arrow["\lrcorner"{anchor=center, pos=0.125}, draw=none, from=1-1, to=2-2]
+	\arrow["{\langle \text{pr}_1, \pi_1 \circ \ell \circ \text{pr}_2\rangle}" , color={rgb,255:red,214;green,153;blue,92}, from=1-2, to=2-2]
+	\arrow["{\langle \text{pr}_2, \pi_2 \circ \mathfrak{r} \circ \text{pr}_1\rangle}"', shift right=3, color={rgb,255:red,214;green,92;blue,92}, from=2-1, to=2-2]
+\end{tikzcd}
+:::
+
+where 
+
+::: {.imagify}
+[]:%
+\begin{tikzcd}
+	{\text{Sq}\times_{\mathcal{C}_0}\mathcal{C}_1} & {\mathcal{C}_1} && \textcolor{rgb,255:red,214;green,153;blue,92}{{\text{Sq}\times_{\mathcal{C}_1}\text{Sq}}} & \textcolor{rgb,255:red,214;green,153;blue,92}{{\text{Sq}}} && 	\textcolor{rgb,255:red,214;green,92;blue,92}{{\text{Sq}\times_{\mathcal{C}_1}\text{Sq}}} & \textcolor{rgb,255:red,214;green,92;blue,92}{{\text{Sq}}}\\
+	{\text{Sq}} & {\mathcal{C}_0}&& \textcolor{rgb,255:red,214;green,153;blue,92}{{\text{Sq}}} & \textcolor{rgb,255:red,214;green,153;blue,92}{{\mathcal{C}_1}} && \textcolor{rgb,255:red,214;green,92;blue,92}{{\text{Sq}}} & \textcolor{rgb,255:red,214;green,92;blue,92}{{\mathcal{C}_1}}
+	\arrow[from=1-1, to=1-2]
+	\arrow[from=1-1, to=2-1]
+        \arrow["\lrcorner"{anchor=center, pos=0.125}, draw=none, from=1-1, to=2-2]
+	\arrow["{\text{src}}", from=1-2, to=2-2]
+	\arrow["{\text{tgt}\circ \pi_1\circ \ell}"', from=2-1, to=2-2]
+	\arrow["{\text{pr}_2}", color={rgb,255:red,214;green,153;blue,92}, from=1-4, to=1-5]
+	\arrow["{\text{pr}_1}"', color={rgb,255:red,214;green,153;blue,92}, from=1-4, to=2-4]
+	\arrow["\lrcorner"{anchor=center, pos=0.125}, color={rgb,255:red,214;green,153;blue,92}, draw=none, from=1-4, to=2-5]
+	\arrow["{\pi_1\circ \mathfrak{r}}", color={rgb,255:red,214;green,153;blue,92}, from=1-5, to=2-5]
+	\arrow["{\pi_1\circ\ell}"', color={rgb,255:red,214;green,153;blue,92}, from=2-4, to=2-5]
+	\arrow["{\text{pr}_2}", color={rgb,255:red,214;green,92;blue,92}, from=1-7, to=1-8]
+	\arrow["{\text{pr}_1}"', color={rgb,255:red,214;green,92;blue,92}, from=1-7, to=2-7]
+        \arrow["\lrcorner"{anchor=center, pos=0.125}, color={rgb,255:red,214;green,92;blue,92}, draw=none, from=1-7, to=2-8]
+	\arrow["{\pi_2 \circ \ell}", color={rgb,255:red,214;green,92;blue,92}, from=1-8, to=2-8]
+	\arrow["{\pi_1 \circ \mathfrak{r}}"', color={rgb,255:red,214;green,92;blue,92}, from=2-7, to=2-8]
+\end{tikzcd}
 
 :::
 
-<!---
+and 
 
-Call $\text{top} = \pi_1 \circ \ell$ and $\text{bot} = \pi_2 \circ \mathfrak{r}$
+::: {.imagify}
+[]:%
+\begin{tikzcd}
+	{\text{Hx}_2} & \textcolor{rgb,255:red,92;green,92;blue,214}{{\text{Sq}\times_{\mathcal{C}_1}\text{Sq}}} \\
+	\textcolor{rgb,255:red,214;green,92;blue,214}{{\text{Sq}\times_{\mathcal{C}_1}\text{Sq}}} & {\mathcal{C}_1 \times_{\mathcal{C}_0}\text{Sq}}
+	\arrow[from=1-1, to=1-2]
+	\arrow[from=1-1, to=2-1]
+	\arrow["\lrcorner"{anchor=center, pos=0.125}, draw=none, from=1-1, to=2-2]
+	\arrow[color={rgb,255:red,92;green,92;blue,214}, from=1-2, to=2-2]
+	\arrow[color={rgb,255:red,214;green,92;blue,214}, from=2-1, to=2-2]
+\end{tikzcd}
 
--->
+:::
+
+where
+
+::: {.imagify}
+[]:%
+\begin{tikzcd}
+	{\mathcal{C}_1\times_{\mathcal{C}_0}\text{Sq}} & {\text{Sq}} &&	\textcolor{rgb,255:red,214;green,92;blue,214}{{\text{Sq}\times_{\mathcal{C}_1}\text{Sq}}} & \textcolor{rgb,255:red,214;green,92;blue,214}{{\text{Sq}}} && 	\textcolor{rgb,255:red,153;green,92;blue,214}{{\text{Sq}\times_{\mathcal{C}_1}\text{Sq}}} & \textcolor{rgb,255:red,153;green,92;blue,214}{{\text{Sq}}} \\
+	{\mathcal{C}_1} & {\mathcal{C}_0} && \textcolor{rgb,255:red,214;green,92;blue,214}{{\text{Sq}}} & \textcolor{rgb,255:red,214;green,92;blue,214}{{\mathcal{C}_1}} && \textcolor{rgb,255:red,153;green,92;blue,214}{{\text{Sq}}} & \textcolor{rgb,255:red,153;green,92;blue,214}{{\mathcal{C}_1}}
+	\arrow[from=1-1, to=1-2]
+	\arrow[from=1-1, to=2-1]
+	\arrow["\lrcorner"{anchor=center, pos=0.125}, draw=none, from=1-1, to=2-2]
+	\arrow["{\text{tgt}\circ\pi_1\circ\ell}", from=1-2, to=2-2]
+	\arrow["{\text{tgt}}"', from=2-1, to=2-2]
+	\arrow["{\text{pr}_2}", color={rgb,255:red,214;green,92;blue,214}, from=1-4, to=1-5]
+	\arrow["{\text{pr}_1}"', color={rgb,255:red,214;green,92;blue,214}, from=1-4, to=2-4]
+	\arrow["\lrcorner"{anchor=center, pos=0.125}, color={rgb,255:red,214;green,92;blue,214}, draw=none, from=1-4, to=2-5]
+	\arrow["{\pi_2\circ \ell}", color={rgb,255:red,214;green,92;blue,214}, from=1-5, to=2-5]
+	\arrow["{\pi_2\circ\mathfrak{r}}"', color={rgb,255:red,214;green,92;blue,214}, from=2-4, to=2-5]
+	\arrow["{\text{pr}_2}", color={rgb,255:red,153;green,92;blue,214}, from=1-7, to=1-8]
+	\arrow["{\text{pr}_1}"', color={rgb,255:red,153;green,92;blue,214}, from=1-7, to=2-7]
+	\arrow["\lrcorner"{anchor=center, pos=0.125}, color={rgb,255:red,153;green,92;blue,214}, draw=none, from=1-7, to=2-8]
+	\arrow["{\pi_1\circ \ell}", color={rgb,255:red,153;green,92;blue,214}, from=1-8, to=2-8]
+	\arrow["{\pi_2\circ\mathfrak{r}}"', color={rgb,255:red,153;green,92;blue,214}, from=2-7, to=2-8]
+\end{tikzcd}
+
+:::
+
+Next we define the ostensible boundary of a hexagon
+
+::: {.imagify}
+[]: %
+\begin{tikzcd}
+	{\mathcal{C}_3 \times_{\mathcal{C}_0\times\mathcal{C}_0}\mathcal{C}_3} & {\mathcal{C}_3} \\
+	{\mathcal{C}_3} & {\mathcal{C}_0\times\mathcal{C}_0}
+	\arrow[from=1-1, to=1-2]
+	\arrow[from=1-1, to=2-1]
+	\arrow["\lrcorner"{anchor=center, pos=0.125}, draw=none, from=1-1, to=2-2]
+	\arrow["{\langle \pi_1,\pi_2'\circ \pi_2 \rangle}", from=1-2, to=2-2]
+	\arrow["{\langle \pi_1,\pi_2'\circ \pi_2 \rangle}"', from=2-1, to=2-2]
+\end{tikzcd}
+
+:::
+
+There then follows a series of lifting arguments which define in two ways how each virtual hexagon 
+can be de-cored leaving only its boundary. 
+
+
+::: {#def-cube-property}
+For $A$ an internal asynchronous graph, to category $\mathbb{C}$, we say the cube property holds for $A$ if the in the following diagrams a
+lift exists in the left diagram if and only a lift exists for the right diagram.
+
+::: {.imagify}
+[]:%
+\begin{tikzcd}
+	& {\text{Hx}_1} &&& {\text{Hx}_2} \\
+	1 & {\mathcal{C}_3\times_{\mathcal{C}_0\times\mathcal{C}_0}\mathcal{C}_3} && 1 & {\mathcal{C}_3\times_{\mathcal{C}_0\times\mathcal{C}_0}\mathcal{C}_3}
+	\arrow[from=1-2, to=2-2]
+	\arrow[from=1-5, to=2-5]
+	\arrow[dashed, from=2-1, to=1-2]
+	\arrow["{\langle m\cdot n \cdot p, r \cdot s\cdot t\rangle}"', from=2-1, to=2-2]
+	\arrow[dashed, from=2-4, to=1-5]
+	\arrow["{\langle m\cdot n \cdot p, r \cdot s\cdot t\rangle}"', from=2-4, to=2-5]
+\end{tikzcd}
+:::
+
+
+:::
+ 
