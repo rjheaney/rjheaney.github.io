@@ -2,6 +2,7 @@
   {
     "listing": "/notes/index.html",
     "items": [
+      "/notes/simplicial-monoids.html",
       "/notes/201-study-notes.html",
       "/notes/asynchronous-games.html",
       "/notes/double-categories-poster.html",
