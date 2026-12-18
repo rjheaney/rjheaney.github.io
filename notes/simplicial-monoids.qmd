@@ -1,0 +1,100 @@
+--- 
+title: Simplicial Monoids
+subtitle: Dwyer-Kan Model Structure
+date: 12-16-2026
+biblography: references.bib
+---
+
+::: {.hidden}
+
+\newcommand{\map}{\text{Map}_{\mathcal{M}}(\star, \star)}
+
+\newcommand{\mapn}{\text{Map}_{\mathcal{N}}(\star', \star')}
+:::
+
+
+## Simplicial Monoids have a Dwyer-Kan Model Structure
+
+We simplicial monoids as one-object simplicial categories. This note does not exist without the freely available lecture notes by 
+V. Hinich [@hinich16infty].
+
+::: {#def-simplicial-monoid}
+
+# Definition of Simplicial Monoid as a special case of simplical category
+
+\bigskip
+
+A simplicial category $\mathcal{C}$ is a simplicial set enriched category, meaning we have a set $\mathcal{O}$ of objects and for each pair of objects
+$x,y$ a simplicial set $\text{Map}_{\mathcal{C}}(x,y)$, and for each triple of object $x,y,z$ a composition law  
+
+$$M_{x,y,z} :\text{Map}_{\mathcal{C}}(y,z)\times\text{Map}_{\mathcal{C}}(x,y) \rightarrow \text{Map}_{\mathcal{C}}(x,z)$$
+
+and for each object $x$ an identity element $j_x : 1 \rightarrow \text{Map}_{\mathcal{C}}(x,x)$ satisfying the usual associativity and unit
+axioms (where $1$ is the point-wise terminal object i.e. the simplicial set with a exactly one simplex in each degree).
+
+A simplicial monoid $\mathcal{M}$ is a simplicial category  with a set of objects $\mathcal{O} = \{\star\}$, meaning that there is a single 
+simplicial set $\text{Map}_{\mathcal{M}}(\star, \star)$, which we may as well view as having the structure of a monoid because that is what the
+axioms imply. 
+
+:::
+
+
+Unpacking exactly what it means for a simplicial set to have a monoid structure, start with a simplicial monoid $\mathcal{M}$
+and writing $\_ \cdot_n \_$ for the $n$-th component map of $M_{\star, \star, \star}$, we have for any $\delta : [n] \rightarrow [m]$
+and $s, t \in \text{Map}_{\mathcal{M}}(\star, \star)_m$ then $s\delta \cdot_m t\delta = (s \cdot_n t)\delta$. 
+
+Also let $u_n$ be the image of $j_{\star}$ in $\text{Map}_{\mathcal{M}}(\star, \star)_n$, then of course for each $\delta : [n] \rightarrow [m]$ 
+also $u_m\delta = u_n$.
+
+The axioms express that for each $n$ and $s,t,r \in  \text{Map}_{\mathcal{M}}(\star, \star)_n$
+
+$$(r\cdot_n s)\cdot_n t = r \cdot_n (s \cdot_n t) \qquad r \cdot_n u_n = r = u_n \cdot_n r.$$
+
+::: {#def-simplicial-monoid-morphism}
+
+# A map of simplicial monoids
+
+\bigskip
+
+A map of simplicial monoids is a functor between simplicial set enriched categories with one object $f : \mathcal{M} \rightarrow \mathcal{N}$.
+
+Of course on objects this sends the unique object to the unique object, there is also
+
+$$f_{\star,\star} : \text{Map}_{\mathcal{M}}(\star,\star) \rightarrow \text{Map}_{\mathcal{N}}(\star,\star)$$
+
+which is a functor between simplicial sets compatible with the monoid multiplication sending units to units, in each degree.
+  
+:::
+
+For $f : \mathcal{M} \rightarrow \mathcal{N}$ write the functor $f_{\star,\star}$ in the $n$-th degree as $f_n$, certainly for each 
+$\delta : [m] \rightarrow [n]$ we have $f_m\delta = f_n$. Also for $s,t \in \text{Map}_{\mathcal{M}}(\star, \star)_n$
+
+$$f_n\left(s \cdot_n^{\mathcal{M}} t\right) = f_n(s) \cdot_{n}^{\mathcal{N}} f_n(t) \qquad f_n(u_n) = v_n$$
+
+where $v_n$ is the unit in the $n$-th degree for the simplicial monoid $\mathcal{N}$. 
+
+Maps of simplicial monoids have a composition through composing simplicial set functors which necessarily preserve the monoid structure, we 
+then obtain a category $s\text{Mon}$ of simplicial monoids and simplicial monoid maps. For each simplicial monoid we can produce a real monoid
+functorially
+
+$$\Sigma : s\text{Mon} \rightarrow \text{Mon} \qquad \left(\star, \map\right) \longmapsto \Sigma\map $$
+
+We will say that $f : \mathcal{M} \rightarrow \mathcal{N}$ is a [Good]{.underline} map (of simplicial monoids) when $\Sigma f$ is an isomorphism of monoids. 
+
+We will say that $f : \mathcal{M} \rightarrow \mathcal{N}$ is a [Dwyer-Kan]{.underline} (DK for short) equivalence if it is a Good map 
+and if $f_{\star,\star} : \map \rightarrow \text{Map}_{\mathcal{N}}(\star', \star')$ induces, for every Kan complex $C$ a map  
+
+$$f^{\sharp}_{\star, \star} = \text{Fun}(f_{\star, \star}, C) : \text{Fun}(\text{Map}_{\mathcal{N}}(\star',\star'), C) \xrightarrow[]{\quad} \text{Fun}(\map, C)$$
+
+which admits a categorical inverse.
+
+We will say that $f : \mathcal{M} \rightarrow \mathcal{N}$ is a [Happy]{.underline} map (of simplicial monoids) when for any $s' \in \mapn_0$, for which there
+exists $t' \in \mapn_0$ for which $[s'\cdot_0 t'] = [v_0]$ and $[t' \cdot_0 s'] = [v_0]$ in the monoid $\Sigma\mapn$, then there exists $s \in \map_0$
+and a $t \in \map_0$ with a similar equation in $\Sigma\map$ such that $f_0(t) = t'$.
+
+We will say that $f : \mathcal{M} \rightarrow \mathcal{N}$ is a [Fibration]{.underline} if it is a happy map and if the induced map $f_{\star, \star} : \map \rightarrow \mapn$
+has the right lifting property with respect to all horn inclusions.
+ 
+
+
+ 
